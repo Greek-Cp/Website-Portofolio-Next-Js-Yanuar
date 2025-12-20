@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { ArrowDown, Download, ExternalLink, Smartphone, Code2, Database, GitBranch } from 'lucide-react';
+import { Download, ExternalLink, Smartphone, Code2, Database, GitBranch } from 'lucide-react';
 import Image from 'next/image';
 import { PortfolioData } from '../../types/portfolio';
+import { getTechIcon } from '../../utils/techIcons';
 
 const Hero = ({ portfolioData }: { portfolioData: PortfolioData }) => {
   const [particles, setParticles] = useState<Array<{id: number, left: string, top: string, delay: string, duration: string}>>([]);
@@ -32,106 +33,123 @@ const Hero = ({ portfolioData }: { portfolioData: PortfolioData }) => {
   return (
     <section 
       id="home" 
-      className="min-h-screen flex items-center justify-center pt-20 px-4 relative"
+      className="min-h-screen flex items-center justify-center pt-24 px-4 relative overflow-hidden"
     >
+      {/* Background Elements */}
+      <div className="absolute top-1/4 -left-20 w-96 h-96 bg-blue-500/20 rounded-full blur-[128px] -z-10 animate-pulse" />
+      <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-purple-500/20 rounded-full blur-[128px] -z-10 animate-pulse delay-1000" />
+
       {/* Floating particles effect - Only render on client */}
       <div className="absolute inset-0">
         {particles.map((particle) => (
           <div
             key={particle.id}
-            className="absolute w-1 h-1 bg-blue-400/30 rounded-full animate-pulse"
+            className="absolute w-1 h-1 bg-white/20 rounded-full animate-float"
             style={{
               left: particle.left,
               top: particle.top,
               animationDelay: particle.delay,
               animationDuration: particle.duration,
-              filter: 'blur(1px)'
             }}
           />
         ))}
       </div>
 
-      <div className="max-w-6xl mx-auto relative z-10">
-        {/* Main Content - Profile Image + Text */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 lg:gap-0 items-center mb-10">
-          {/* Profile Image */}
-          <div className="lg:col-span-2 flex justify-center lg:justify-start">
-            <div className="relative">
-              <div className="w-48 h-48 md:w-56 md:h-56 lg:w-64 lg:h-64 rounded-full overflow-hidden border-2 border-white/20 shadow-lg">
+      <div className="max-w-7xl mx-auto relative z-10 w-full">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-20">
+          
+          {/* Profile Image Column (Mobile: Top, Desktop: Right) - Moved for visual balance */}
+          <div className="order-1 lg:order-2 flex justify-center relative">
+            <div className="relative group">
+              {/* Glow Effect */}
+              <div className="absolute -inset-4 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full blur-2xl opacity-40 group-hover:opacity-60 transition-opacity duration-500" />
+              
+              {/* Image Container */}
+              <div className="relative w-48 h-48 md:w-64 md:h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden border-4 border-white/10 shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]">
                 <Image
                   src="/Me.png"
                   alt="Yanuar Tri Laksono"
-                  width={300}
-                  height={300}
-                  className="w-full h-full object-cover"
+                  fill
+                  className="object-cover"
                   priority
                 />
               </div>
+
+              {/* Decorative Ring */}
+              <div className="absolute -inset-0.5 rounded-full border border-white/20 scale-110 opacity-50" />
             </div>
           </div>
 
-          {/* Text Content */}
-          <div className="lg:col-span-3 text-left">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-3 leading-tight">
-              <span className="block text-white/90 text-xl md:text-2xl lg:text-3xl mb-1">Hi, I&apos;m</span>
-              <span className="text-white">{portfolioData.profile.name}</span>
+          {/* Text Content Column */}
+          <div className="order-2 lg:order-1 flex-1 text-center lg:text-left">
+            <div className="inline-block px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6 backdrop-blur-sm animate-fadeIn">
+              <span className="text-white font-medium tracking-wide text-sm">Welcome to my portfolio</span>
+            </div>
+
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight tracking-tight">
+              Hi, I&apos;m <br className="hidden lg:block" />
+              <span className="text-white">
+                {portfolioData.profile.name}
+              </span>
             </h1>
             
-            <p className="text-base md:text-lg lg:text-xl text-white/80 mb-6 max-w-2xl leading-relaxed">
+            <p className="text-lg md:text-xl text-gray-400 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
               {portfolioData.profile.description}
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3 items-start">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
               <a
                 href="#projects"
-                className="backdrop-blur-sm bg-white/10 hover:bg-white/20 px-6 py-3 rounded-full text-white text-sm font-medium transition-all duration-300 hover:scale-105 flex items-center gap-2 group border border-white/20 hover:border-white/30"
+                className="px-8 py-4 rounded-full bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-semibold shadow-lg shadow-blue-500/25 transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2 group"
               >
                 View My Work
-                <ExternalLink size={16} className="group-hover:translate-x-1 transition-transform" />
+                <ExternalLink size={20} className="group-hover:translate-x-1 transition-transform" />
               </a>
               
               <a
                 href={`mailto:${portfolioData.profile.email}`}
-                className="backdrop-blur-sm bg-blue-600/20 hover:bg-blue-600/30 px-6 py-3 rounded-full text-white text-sm font-medium transition-all duration-300 hover:scale-105 flex items-center gap-2 group border border-blue-400/30 hover:border-blue-400/50"
+                className="px-8 py-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium backdrop-blur-sm transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2 group"
               >
-                <Download size={16} className="group-hover:translate-y-1 transition-transform" />
+                <Download size={20} className="group-hover:translate-y-1 transition-transform" />
                 Download CV
               </a>
+            </div>
+
+            {/* Technology Stack */}
+            <div className="border-t border-white/5 pt-8">
+              <p className="text-sm text-gray-500 mb-4 font-medium uppercase tracking-wider">Tech Stack</p>
+              <div className="flex flex-wrap justify-center lg:justify-start gap-3">
+                {portfolioData.technologies.map((tech: any) => {
+                  const IconComponent = iconMap[tech.icon] || Smartphone;
+                  const logoUrl = getTechIcon(tech.name);
+                  
+                  return (
+                    <span
+                      key={tech.name}
+                      className="group flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/20 transition-all duration-300 hover:translate-y-[-2px]"
+                      title={tech.name}
+                    >
+                      {logoUrl ? (
+                        <div className="w-5 h-5 relative filter grayscale group-hover:grayscale-0 transition-all duration-300">
+                          <img src={logoUrl} alt={tech.name} className="w-full h-full object-contain" />
+                        </div>
+                      ) : (
+                        <IconComponent size={18} className="text-gray-400 group-hover:text-blue-400 transition-colors" />
+                      )}
+                      <span className="text-sm text-gray-400 group-hover:text-white transition-colors">
+                        {tech.name}
+                      </span>
+                    </span>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Technology Stack */}
-        <div className="mb-8">
-          <h3 className="text-lg font-semibold text-white/90 text-center mb-4">Technology Stack</h3>
-          <div className="flex flex-wrap justify-center gap-3">
-            {portfolioData.technologies.map((tech: any) => {
-              const IconComponent = iconMap[tech.icon] || Smartphone;
-              return (
-                <span
-                  key={tech.name}
-                  className="backdrop-blur-sm bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full text-sm text-white/90 border border-white/20 transition-all duration-300 hover:border-white/30 flex items-center gap-2"
-                >
-                  <IconComponent size={16} />
-                  {tech.name}
-                </span>
-              );
-            })}
-          </div>
-        </div>
-
         {/* Scroll Indicator */}
-        <div className="flex justify-center">
-          <div className="animate-bounce">
-            <a
-              href="#about"
-              className="inline-flex items-center justify-center w-10 h-10 rounded-full backdrop-blur-sm bg-white/10 hover:bg-white/20 text-white/60 hover:text-white transition-all duration-300 border border-white/20 hover:border-white/30"
-            >
-              <ArrowDown size={18} />
-            </a>
-          </div>
-        </div>
+
       </div>
     </section>
   );

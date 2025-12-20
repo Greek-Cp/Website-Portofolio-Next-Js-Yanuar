@@ -3,6 +3,7 @@
 import React from 'react';
 import { Code, Smartphone, Database, Brain, MapPin, GraduationCap } from 'lucide-react';
 import { PortfolioData } from '../../types/portfolio';
+import { getTechIcon } from '../../utils/techIcons';
 
 const About = ({ portfolioData }: { portfolioData: PortfolioData }) => {
 
@@ -78,14 +79,18 @@ const About = ({ portfolioData }: { portfolioData: PortfolioData }) => {
                 </div>
                 
                 <div className="flex flex-wrap gap-2">
-                  {skill.items.map((item) => (
-                    <span
-                      key={item}
-                      className="px-3 py-1 bg-white/10 rounded-full text-sm text-white/80 border border-white/20"
-                    >
-                      {item}
-                    </span>
-                  ))}
+                  {skill.items.map((item) => {
+                    const logoUrl = getTechIcon(item);
+                    return (
+                      <span
+                        key={item}
+                        className="px-3 py-1 bg-white/10 rounded-full text-sm text-white/80 border border-white/20 flex items-center gap-2 hover:bg-white/20 transition-colors"
+                      >
+                        {logoUrl && <img src={logoUrl} alt={item} className="w-4 h-4 object-contain" />}
+                        {item}
+                      </span>
+                    );
+                  })}
                 </div>
               </div>
             ))}
