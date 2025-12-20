@@ -1,11 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Github, Linkedin, ExternalLink, Send, CheckCircle } from 'lucide-react';
-import { usePortfolioData } from '../../hooks/usePortfolioData';
+import { Mail, Phone, MapPin, Send, Github, Linkedin, ExternalLink, CheckCircle } from 'lucide-react';
+import { PortfolioData } from '../../types/portfolio';
 
-const Contact = () => {
-  const { data: portfolioData } = usePortfolioData();
+const Contact = ({ portfolioData }: { portfolioData: PortfolioData }) => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -91,10 +90,10 @@ const Contact = () => {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Let's <span className="text-white">Connect</span>
+            Let&apos;s <span className="text-white">Connect</span>
           </h2>
           <p className="text-xl text-white/70 max-w-2xl mx-auto">
-            Ready to bring your mobile app ideas to life? Let's discuss your project
+            Ready to bring your mobile app ideas to life? Let&apos;s discuss your project
           </p>
         </div>
 
@@ -234,7 +233,7 @@ const Contact = () => {
                 </div>
                 <h4 className="text-xl font-semibold text-white mb-2">Message Sent!</h4>
                 <p className="text-white/70">
-                  Thank you for reaching out. I'll get back to you as soon as possible.
+                  Thank you for reaching out. I&apos;ll get back to you as soon as possible.
                 </p>
               </div>
             )}
@@ -247,7 +246,7 @@ const Contact = () => {
             <h3 className="text-xl font-semibold text-white mb-4">Ready to Start Your Project?</h3>
             <p className="text-white/70 leading-relaxed mb-6">
               Whether you need a mobile app, want to integrate AI features, or need consultation 
-              on your existing project, I'm here to help turn your ideas into reality.
+              on your existing project, I&apos;m here to help turn your ideas into reality.
             </p>
             <a
               href={`mailto:${portfolioData?.profile.email || 'yanuartrilaksono23@gmail.com'}`}

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 
+export const dynamic = 'force-static';
+
 const DATA_FILE_PATH = path.join(process.cwd(), 'data', 'portfolio.json');
 
 // GET - Read portfolio data

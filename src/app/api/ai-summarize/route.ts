@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+export const dynamic = 'force-static';
+
 const OPENAI_API_KEY = 'sk-kEc7pFqp7nuOJffbRwBuuBwDMjP6vxuqvzLwJqMpzYTUnTlJ';
 const OPENAI_BASE_URL = 'https://api.chatanywhere.tech/v1';
 

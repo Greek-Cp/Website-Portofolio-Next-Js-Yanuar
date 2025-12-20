@@ -2,10 +2,9 @@
 
 import React from 'react';
 import { Code, Smartphone, Database, Brain, MapPin, GraduationCap } from 'lucide-react';
-import { usePortfolioData } from '../../hooks/usePortfolioData';
+import { PortfolioData } from '../../types/portfolio';
 
-const About = () => {
-  const { data: portfolioData, loading } = usePortfolioData();
+const About = ({ portfolioData }: { portfolioData: PortfolioData }) => {
 
   const iconMap: { [key: string]: React.ComponentType<{ size: number; className?: string }> } = {
     Smartphone,
@@ -14,15 +13,7 @@ const About = () => {
     Brain
   };
 
-  if (loading || !portfolioData) {
-    return (
-      <section className="py-20 px-4 relative">
-        <div className="max-w-6xl mx-auto text-center">
-          <div className="text-white">Loading...</div>
-        </div>
-      </section>
-    );
-  }
+  if (!portfolioData) return null;
 
   const skills = portfolioData.about.skills.map(skill => ({
     ...skill,

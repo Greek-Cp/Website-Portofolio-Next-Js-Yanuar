@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Github, ExternalLink, Smartphone, Brain, Video, PlayCircle } from 'lucide-react';
-import { usePortfolioData } from '../../hooks/usePortfolioData';
+import { PortfolioData } from '../../types/portfolio';
 
 interface Project {
   title: string;
@@ -18,8 +18,7 @@ interface Project {
   demo: string;
 }
 
-const Projects = () => {
-  const { data: portfolioData, loading } = usePortfolioData();
+const Projects = ({ portfolioData }: { portfolioData: PortfolioData }) => {
   
   // Move all hooks to the top, before any conditional returns
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -71,15 +70,7 @@ const Projects = () => {
   }, [selectedProject]);
 
   // Now we can do conditional rendering after all hooks are declared
-  if (loading || !portfolioData) {
-    return (
-      <section className="py-20 px-4 relative">
-        <div className="max-w-6xl mx-auto text-center">
-          <div className="text-white">Loading projects...</div>
-        </div>
-      </section>
-    );
-  }
+  if (!portfolioData) return null;
 
   const projects: Project[] = portfolioData.projects.map(project => ({
     ...project,
@@ -376,8 +367,8 @@ const Projects = () => {
           <div className="glass rounded-2xl p-8 max-w-2xl mx-auto">
             <h3 className="text-xl font-semibold text-white mb-4">Interested in My Work?</h3>
             <p className="text-white/70 leading-relaxed mb-6">
-              I'm always working on new projects and exploring cutting-edge technologies. 
-              Let's discuss how we can collaborate on your next mobile application.
+              I&apos;m always working on new projects and exploring cutting-edge technologies. 
+              Let&apos;s discuss how we can collaborate on your next mobile application.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a

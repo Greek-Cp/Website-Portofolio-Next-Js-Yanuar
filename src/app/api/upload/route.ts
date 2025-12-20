@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 
+export const dynamic = 'force-static';
+
 const UPLOAD_DIR = path.join(process.cwd(), 'public', 'uploads');
 
 // Ensure upload directory exists

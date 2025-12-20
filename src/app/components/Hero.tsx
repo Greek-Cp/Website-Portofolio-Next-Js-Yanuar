@@ -3,10 +3,9 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowDown, Download, ExternalLink, Smartphone, Code2, Database, GitBranch } from 'lucide-react';
 import Image from 'next/image';
-import { usePortfolioData } from '../../hooks/usePortfolioData';
+import { PortfolioData } from '../../types/portfolio';
 
-const Hero = () => {
-  const { data: portfolioData, loading } = usePortfolioData();
+const Hero = ({ portfolioData }: { portfolioData: PortfolioData }) => {
   const [particles, setParticles] = useState<Array<{id: number, left: string, top: string, delay: string, duration: string}>>([]);
 
   useEffect(() => {
@@ -28,13 +27,7 @@ const Hero = () => {
     GitBranch
   };
 
-  if (loading || !portfolioData) {
-    return (
-      <section className="min-h-screen flex items-center justify-center pt-20 px-4 relative">
-        <div className="text-white">Loading...</div>
-      </section>
-    );
-  }
+  if (!portfolioData) return null;
 
   return (
     <section 
@@ -80,7 +73,7 @@ const Hero = () => {
           {/* Text Content */}
           <div className="lg:col-span-3 text-left">
             <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-3 leading-tight">
-              <span className="block text-white/90 text-xl md:text-2xl lg:text-3xl mb-1">Hi, I'm</span>
+              <span className="block text-white/90 text-xl md:text-2xl lg:text-3xl mb-1">Hi, I&apos;m</span>
               <span className="text-white">{portfolioData.profile.name}</span>
             </h1>
             

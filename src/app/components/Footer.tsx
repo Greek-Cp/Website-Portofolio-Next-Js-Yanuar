@@ -1,11 +1,14 @@
 'use client';
 
 import React from 'react';
-import { Heart, Github, Linkedin, Mail, Phone } from 'lucide-react';
-import { usePortfolioData } from '../../hooks/usePortfolioData';
+import { Github, Linkedin, Mail, Phone, Heart } from 'lucide-react';
+import { PortfolioData } from '../../types/portfolio';
 
-const Footer = () => {
-  const { data: portfolioData } = usePortfolioData();
+const Footer = ({ portfolioData }: { portfolioData: PortfolioData }) => {
+
+
+  if (!portfolioData) return null;
+
   const currentYear = new Date().getFullYear();
 
   const quickLinks = [

@@ -1,3 +1,5 @@
+import { promises as fs } from 'fs';
+import path from 'path';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -5,8 +7,17 @@ import Experience from './components/Experience';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import { PortfolioData } from '../types/portfolio';
 
-export default function Home() {
+async function getPortfolioData(): Promise<PortfolioData> {
+  const filePath = path.join(process.cwd(), 'data', 'portfolio.json');
+  const fileContent = await fs.readFile(filePath, 'utf8');
+  return JSON.parse(fileContent);
+}
+
+export default async function Home() {
+  const portfolioData = await getPortfolioData();
+
   return (
     <main 
       className="min-h-screen relative overflow-hidden"
@@ -40,13 +51,13 @@ export default function Home() {
 
       {/* Content with relative positioning */}
       <div className="relative z-10">
-        <Header />
-        <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <Contact />
-        <Footer />
+        <Header portfolioData={portfolioData} />
+        <Hero portfolioData={portfolioData} />
+        <About portfolioData={portfolioData} />
+        <Experience portfolioData={portfolioData} />
+        <Projects portfolioData={portfolioData} />
+        <Contact portfolioData={portfolioData} />
+        <Footer portfolioData={portfolioData} />
       </div>
     </main>
   );

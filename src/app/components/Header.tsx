@@ -2,10 +2,9 @@
 
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Github, Linkedin, Mail, Phone } from 'lucide-react';
-import { usePortfolioData } from '../../hooks/usePortfolioData';
+import { PortfolioData } from '../../types/portfolio';
 
-const Header = () => {
-  const { data: portfolioData } = usePortfolioData();
+const Header = ({ portfolioData }: { portfolioData: PortfolioData }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);

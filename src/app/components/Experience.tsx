@@ -2,21 +2,12 @@
 
 import React from 'react';
 import { Calendar, MapPin, Building, CheckCircle, Briefcase } from 'lucide-react';
-import { usePortfolioData } from '../../hooks/usePortfolioData';
+import { PortfolioData } from '../../types/portfolio';
 import { motion } from 'framer-motion';
 
-const Experience = () => {
-  const { data: portfolioData, loading } = usePortfolioData();
+const Experience = ({ portfolioData }: { portfolioData: PortfolioData }) => {
 
-  if (loading || !portfolioData) {
-    return (
-      <section className="py-20 px-4 relative">
-        <div className="max-w-6xl mx-auto text-center">
-          <div className="text-white">Loading experience...</div>
-        </div>
-      </section>
-    );
-  }
+  if (!portfolioData) return null;
 
   const experiences = portfolioData.experience;
 
