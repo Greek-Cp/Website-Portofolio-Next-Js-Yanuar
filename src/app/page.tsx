@@ -7,6 +7,7 @@ import Experience from './components/Experience';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import { ScrollReveal } from './components/ScrollReveal';
 import { PortfolioData } from '../types/portfolio';
 
 async function getPortfolioData(): Promise<PortfolioData> {
@@ -52,12 +53,24 @@ export default async function Home() {
       {/* Content with relative positioning */}
       <div className="relative z-10">
         <Header portfolioData={portfolioData} />
-        <Hero portfolioData={portfolioData} />
-        <About portfolioData={portfolioData} />
-        <Experience portfolioData={portfolioData} />
-        <Projects portfolioData={portfolioData} />
-        <Contact portfolioData={portfolioData} />
-        <Footer portfolioData={portfolioData} />
+        <ScrollReveal>
+          <Hero portfolioData={portfolioData} />
+        </ScrollReveal>
+        <ScrollReveal>
+          <About portfolioData={portfolioData} />
+        </ScrollReveal>
+        <ScrollReveal>
+          <Experience portfolioData={portfolioData} />
+        </ScrollReveal>
+        <ScrollReveal>
+          <Projects portfolioData={portfolioData} />
+        </ScrollReveal>
+        <ScrollReveal>
+          <Contact portfolioData={portfolioData} />
+        </ScrollReveal>
+        <ScrollReveal>
+          <Footer portfolioData={portfolioData} />
+        </ScrollReveal>
       </div>
     </main>
   );
